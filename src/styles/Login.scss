@@ -1,0 +1,73 @@
+@import "./variables";
+
+/* Login Section styles */
+.login-section {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+
+  .card {
+    border: none;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .text-primary {
+    color: #007bff !important;
+  }
+
+  .form-control {
+    border-radius: 0.25rem;
+    transition: border-color 0.3s ease;
+
+    &:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+  }
+
+  .btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #0056b3;
+      border-color: #0056b3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+  }
+
+  a {
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #0056b3;
+    }
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 576px) {
+    .card {
+      padding: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+    }
+
+    .form-control {
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+    }
+  }
+}

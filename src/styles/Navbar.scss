@@ -1,0 +1,114 @@
+@import "./variables";
+
+/* Navbar base styles */
+.navbar {
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+
+  &-brand {
+    display: flex;
+    align-items: center;
+    font-size: 1.25rem;
+    color: #111;
+    text-decoration: none;
+    max-width: 150px; // Limit the container width to prevent excessive stretching
+
+    img {
+      width: 100%; // Set to 100% of the parent container
+      height: auto; // Maintain aspect ratio
+      object-fit: contain; // Prevents distortion
+      transition: transform 0.3s ease;
+
+      .navbar-brand:hover & {
+        transform: rotate(-10deg) scale(1.1);
+      }
+    }
+  }
+
+  .navbar-nav {
+    .nav-item {
+      .nav-link {
+        font-weight: 500;
+        color: #333;
+        padding: 0.5rem 0.75rem;
+        position: relative;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: #f9c76d;
+        }
+
+        &.active {
+          color: #f9c76d;
+          font-weight: 600;
+        }
+
+        &::after {
+          content: "";
+          display: block;
+          height: 2px;
+          width: 0;
+          background: #f9c76d;
+          transition: width 0.3s;
+          position: absolute;
+          bottom: -5px;
+          left: 0;
+        }
+
+        &:hover::after {
+          width: 100%;
+        }
+      }
+    }
+
+    .btn {
+      border-radius: 50px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+    }
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 991px) {
+    padding: 1rem;
+    .navbar-brand {
+      max-width: 120px; // Slightly reduced container width for mobile
+      img {
+        height: auto; // Ensure it scales properly
+      }
+    }
+
+    .navbar-nav {
+      background-color: #fff;
+      padding: 1rem;
+      border-radius: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+      .nav-item {
+        .nav-link {
+          padding: 0.5rem 1rem;
+          color: #333;
+
+          &:hover {
+            color: #f9c76d;
+            background-color: #f8f9fa;
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 576px) {
+    .navbar-brand {
+      max-width: 100px; // Further reduced for very small screens
+      img {
+        height: auto;
+      }
+    }
+  }
+}
